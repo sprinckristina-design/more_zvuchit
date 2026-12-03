@@ -1,28 +1,14 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#064a65">
-<title>Море звучит</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="synth.js"></script>
-<script defer src="app.js"></script>
-</head>
-<body>
-<main>
-<header>
-<div><p class="eyebrow">ДВУХГОЛОСНЫЙ СИНТЕЗАТОР</p><h1>Море звучит</h1></div>
-<label class="volume">Громкость <input type="range" min="0" max="1" value=".65" step=".01"></label>
-</header>
-<section class="field" aria-label="Музыкальные ноты"></section>
-<p class="hint">Коснись фигурки или нажми указанную клавишу</p>
-<section class="deck" aria-label="Петли">
-  <article data-track="0"><div class="track-title"><img src="shell.png" alt=""><div><h2>Ракушки</h2><p data-state role="status">Мягкий голос</p></div></div><div class="progress"><span></span></div><div class="controls"><button data-record>● Запись</button><button data-toggle disabled>Играть</button><button data-clear disabled>Очистить</button></div></article>
-  <article data-track="1"><div class="track-title"><img src="star.png" alt=""><div><h2>Морские звёзды</h2><p data-state role="status">Звонкий голос</p></div></div><div class="progress"><span></span></div><div class="controls"><button data-record>● Запись</button><button data-toggle disabled>Играть</button><button data-clear disabled>Очистить</button></div></article>
-</section>
-<p class="foot">Петли по 4 доли · 90 BPM</p>
-<p id="error" role="alert"></p>
-</main>
-</body>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#064a65">
+    <title>Море звучит</title>
+    <script type="module" crossorigin src="./assets/index-B9nTt6U7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cw0llQDu.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>
