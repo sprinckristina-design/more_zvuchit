@@ -1,0 +1,52 @@
+:root{color-scheme:dark;font:16px/1.35 system-ui,sans-serif;color:#f4feff;background:#06536a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#03283962,transparent 46%,#032a44a6),url(water.webp) center/cover no-repeat}
+main{width:min(1180px,100%);margin:auto;padding:clamp(23px,5vw,68px) clamp(18px,5vw,62px) 25px;min-height:100svh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1,h2,p{margin:0}
+h1{font:400 clamp(3.2rem,8vw,7.2rem)/.98 Georgia,serif;letter-spacing:-.07em;text-shadow:0 2px 20px #05395460}
+.eyebrow{font-size:.75rem;letter-spacing:.18em;font-weight:650;margin-bottom:12px}
+.volume{display:flex;align-items:center;gap:10px;font-size:.8rem;background:#052d43b8;padding:8px 12px;border:1px solid #d5faff55;border-radius:22px}
+.volume input{width:85px;accent-color:#bbf6fc}
+.field{position:relative;min-height:360px;flex:1}
+.note{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;width:clamp(64px,9vw,108px);height:clamp(72px,10vw,112px);padding:0;border:0;background:none;color:inherit;cursor:pointer;touch-action:none;user-select:none;display:grid;place-items:center;isolation:isolate}
+.note img{width:100%;height:100%;max-height:92px;object-fit:contain;pointer-events:none;grid-area:1/1;transform:rotate(var(--angle));filter:drop-shadow(0 10px 12px #174c73a8);transition:transform .25s,filter .25s}
+.note:hover img,.note:focus-visible img{transform:translateY(-5px) rotate(0deg);filter:drop-shadow(0 0 11px #d5fcff98)}
+.note.held img{transform:translateY(7px) scale(.83) rotate(calc(var(--angle) + 10deg));filter:drop-shadow(0 0 14px #f4edff)}
+.note .ripple{position:absolute;inset:10%;z-index:-1;border:2px solid #d9fbff;border-radius:50%;opacity:0;pointer-events:none}
+.note .ripple{animation:ripple .65s ease-out}
+@keyframes ripple{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(1.7)}}
+.note small{grid-area:1/1;align-self:end;z-index:1;background:#07334be8;border:1px solid #e8feff65;border-radius:12px;padding:2px 7px;font-size:.73rem;white-space:nowrap;pointer-events:none}
+.hint,.foot{text-align:center;font-size:.8rem;text-shadow:0 1px 5px #002332}
+.hint{margin-bottom:13px}
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;width:min(760px,100%);margin:0 auto}
+article{padding:12px 15px;border:1px solid #c8efff72;border-radius:21px;background:#082f49d9;backdrop-filter:blur(15px)}
+.track-title{display:flex;align-items:center;gap:10px}
+.track-title img{width:37px;height:37px;object-fit:contain}
+h2{font-size:1.04rem}
+[data-state]{font-size:.79rem;color:#c5efff}
+.progress{height:3px;background:#c1efff33;border-radius:9px;overflow:hidden;margin:9px 0}
+.progress span{display:block;width:100%;height:100%;transform-origin:left;transform:scaleX(var(--progress,0));background:#a5f3fd}
+article[data-mode="recording"] .progress span{background:#ffb6d5}
+.controls{display:flex;gap:5px;flex-wrap:wrap}
+.controls button{font:inherit;font-size:.84rem;color:inherit;background:#f0fbff17;border:1px solid #d9faff52;border-radius:12px;padding:6px 9px;cursor:pointer}
+.controls button:hover:enabled{background:#f0fbff38}
+.controls button:disabled{opacity:.4;cursor:default}
+[data-record][aria-pressed=true]{color:#ffb6d5}
+.foot{margin-top:9px}
+#error{text-align:center}
+:focus-visible{outline:2px solid white;outline-offset:3px;border-radius:12px}
+@media(max-width:620px){
+header{align-items:flex-start;flex-direction:column;gap:12px}
+.field{display:grid;grid-template-columns:repeat(4,1fr);align-content:center;justify-items:center;min-height:354px;gap:8px 0}
+.note{position:relative;top:auto;left:auto;translate:0 var(--mobile-y);width:min(17vw,80px);height:70px}
+.note img{max-height:63px}
+.deck{gap:7px}
+article{padding:9px}
+.track-title{gap:5px}
+.track-title img{width:25px;height:25px}
+h2{font-size:.83rem}
+.controls button{padding:5px 6px;font-size:.74rem}
+}
+@media(prefers-reduced-motion:reduce){.note img{transition:none}.note .ripple{animation-duration:.01s}}
