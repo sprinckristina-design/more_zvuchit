@@ -1,6 +1,6 @@
 # Море звучит
 
-[Играть в «Море звучит»](https://sprinckristina-design.github.io/pink-pulse-neon-tape/more-zvuchit/)
+[Играть в «Море звучит»](https://sprinckristina-design.github.io/more_zvuchit/)
 
 Двухголосный веб-синтезатор. Перламутровые ракушки и розовые звёзды лежат на песке под водой. Каждая фигурка играет свою ноту и реагирует на нажатие.
 
