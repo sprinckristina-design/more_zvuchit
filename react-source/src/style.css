@@ -50,3 +50,35 @@ h2{font-size:.83rem}
 .controls button{padding:5px 6px;font-size:.74rem}
 }
 @media(prefers-reduced-motion:reduce){.note img{transition:none}.note .ripple{animation-duration:.01s}}
+
+/* A rising light/water boundary follows the instrument's timbre control. */
+main{position:relative;isolation:isolate}
+.tide-water{position:fixed;inset:0;pointer-events:none;z-index:-1;--surface:calc(95% - var(--tide)*78%);background:linear-gradient(to bottom,transparent 0%,transparent calc(var(--surface) - 6%),rgba(154,246,255,.19) var(--surface),rgba(8,101,142,.17) calc(var(--surface) + 6%),rgba(2,27,73,calc(.13 + var(--tide)*.35)) 100%);transition:background .16s linear}
+.subtitle{margin-top:12px;font-size:.95rem;color:#d9f9ff;text-shadow:0 2px 6px #033145}
+.mix-controls{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:172px}
+.volume{justify-content:space-between}
+.tide-control{display:flex;flex-direction:column;gap:5px;font-size:.82rem;padding:10px 12px;border:1px solid #d5faff72;border-radius:17px;background:#052d43d9;backdrop-filter:blur(15px)}
+.tide-control>span,.tide-control small{display:flex;justify-content:space-between;gap:12px}
+.tide-control output{font-variant-numeric:tabular-nums;color:#c5f8ff}
+.tide-control input{width:100%;margin:2px 0;accent-color:#bcf5ff;cursor:pointer}
+.tide-control small{font-size:.67rem;color:#c7e9f4}
+.note.glowing img{filter:drop-shadow(0 0 9px #bdffff) drop-shadow(0 0 20px #7ceeff);transform:scale(1.05) rotate(var(--angle))}
+.note.glowing.held img{transform:translateY(7px) scale(.83) rotate(calc(var(--angle) + 10deg))}
+.note:nth-child(even).glowing img{filter:drop-shadow(0 0 9px #ffd5f5) drop-shadow(0 0 18px #ffa4e4)}
+.steps{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:10px}
+.steps span{height:9px;border-radius:3px;border:1px solid #b9ecfc25;background:#072f46}
+.steps span.beat{border-color:#b9ecfc6b}
+.steps span[data-filled=true]{background:#78bac6}
+[data-track="1"] .steps span[data-filled=true]{background:#d79abe}
+.steps span[data-active=true]{outline:1px solid #d9fffa;box-shadow:0 0 8px #b5fbff88}
+.current-status{color:#c5efff;font-size:.72rem;margin-top:8px;min-height:1em}
+@media(max-width:620px){
+ .mix-controls{width:100%;min-width:0;flex-direction:row;align-items:stretch}
+ .mix-controls>*{flex:1;min-width:0}
+ .volume input{width:52px}
+ .subtitle{font-size:.8rem;margin-top:6px}
+ .steps{gap:2px}
+ .steps span{height:7px}
+}
+@media(prefers-reduced-motion:reduce){.tide-water{transition:none}}
+@media(min-width:900px){.deck{width:min(900px,100%)}}
